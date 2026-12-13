@@ -45,11 +45,20 @@ main {
 
 #input-section {
   position: relative;
+  width: 100%;
+  max-width: 420px;
 }
 
-video, canvas {
-  max-width: 100%;
-  border-radius: 12px;
+#webcam {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+#output-canvas {
+  display: none;
 }
 
 #result-section {
