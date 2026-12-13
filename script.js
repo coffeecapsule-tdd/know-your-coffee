@@ -23,7 +23,7 @@ async function initTeachableMachine() {
   const model = await tmImage.load(modelURL, metadataURL);
   const maxPredictions = model.getTotalClasses();
 
- const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { exact: "environment" } } });
   webcam.srcObject = stream;
   await webcam.play();
 
