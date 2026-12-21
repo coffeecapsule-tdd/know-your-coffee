@@ -24,10 +24,11 @@
       { name: "India", coordinates: [79, 22] }
     ],
 
-    Ristretto: [
-      { name: "Brazil", coordinates: [-52, -12] },
-      { name: "Southern India", coordinates: [78, 13] }
-    ]
+   Ristretto: [
+  { name: "Brazil", coordinates: [-52, -12] },
+  { name: "Southern India", coordinates: [78, 13] },
+  { name: "East Africa", coordinates: [36, 0] }
+]
   };
 
   let worldPromise;
