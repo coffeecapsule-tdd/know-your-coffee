@@ -331,3 +331,6 @@ body.result-mode .brand-logo {
 #coffee-notes li::marker {
   color: var(--accent);
 }
+#coffee-origin {
+  font-style: italic;
+}
