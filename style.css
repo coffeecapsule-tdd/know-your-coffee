@@ -249,3 +249,10 @@ footer {
   color: var(--muted);
   font-size: 0.75rem;
 }
+.brand-logo {
+  display: block;
+  width: 250px;
+  max-width: 85%;
+  height: auto;
+  margin: 0 auto;
+}
