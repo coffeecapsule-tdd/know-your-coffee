@@ -117,6 +117,9 @@ function showCoffee(className) {
 milkText.textContent = coffee.milk || "";
 milkText.closest(".detail-section").hidden = !coffee.milk;
   document.getElementById("coffee-origin").textContent = coffee.origin;
+  if (typeof window.showOriginGlobe === "function") {
+  window.showOriginGlobe(className);
+}
   document.getElementById("coffee-extra").textContent = coffee.extra;
 
   document.getElementById("coffee-source").textContent =
