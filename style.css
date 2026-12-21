@@ -256,3 +256,18 @@ footer {
   height: auto;
   margin: 0 auto;
 }
+body.result-mode header {
+  padding: 1.2rem 1.5rem 0.3rem;
+}
+
+body.result-mode header p {
+  display: none;
+}
+
+body.result-mode .brand-logo {
+  width: 200px;
+}
+
+#coffee-image {
+  width: 220px;
+}
