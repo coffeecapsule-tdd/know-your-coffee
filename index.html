@@ -4,68 +4,115 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Know your coffee.</title>
- <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
-<body>
 
+<body>
   <header>
-<h1>Know your coffee.</h1>
-<p>Discover what's in your capsule.</p>
+    <h1>Know your coffee.</h1>
+    <p>Discover what's in your capsule.</p>
   </header>
 
   <main>
-    <!-- Camera / input feed -->
- <section id="input-section">
-  <video id="webcam" autoplay playsinline></video>
+    <section id="scan-screen">
 
-  <svg viewBox="0 0 100 100"
-       aria-hidden="true"
-       style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; border-radius: 16px;">
+      <section id="input-section">
+        <video id="webcam" autoplay playsinline></video>
 
-    <defs>
-      <mask id="capsule-mask">
-        <rect width="100" height="100" fill="white"/>
-        <path d="M33 25 Q50 21 67 25 L79 68 Q84 69 84 73 Q84 79 50 79 Q16 79 16 73 Q16 69 21 68 Z" fill="black"/>
-      </mask>
-    </defs>
+        <svg viewBox="0 0 100 100"
+             aria-hidden="true"
+             class="camera-overlay">
+          <defs>
+            <mask id="capsule-mask">
+              <rect width="100" height="100" fill="white"/>
+              <path d="M33 25 Q50 21 67 25 L79 68 Q84 69 84 73 Q84 79 50 79 Q16 79 16 73 Q16 69 21 68 Z" fill="black"/>
+            </mask>
+          </defs>
 
-    <rect width="100" height="100"
-          fill="#fffcf7"
-          opacity="0.94"
-          mask="url(#capsule-mask)"/>
+          <rect width="100" height="100"
+                fill="#fffcf7"
+                opacity="0.94"
+                mask="url(#capsule-mask)"/>
 
-    <path d="M33 25 Q50 21 67 25 L79 68 Q84 69 84 73 Q84 79 50 79 Q16 79 16 73 Q16 69 21 68 Z"
-          fill="none"
-          stroke="#886C43"
-          stroke-width="0.6"
-          stroke-dasharray="2 1.5"/>
+          <path d="M33 25 Q50 21 67 25 L79 68 Q84 69 84 73 Q84 79 50 79 Q16 79 16 73 Q16 69 21 68 Z"
+                fill="none"
+                stroke="#886C43"
+                stroke-width="0.6"
+                stroke-dasharray="2 1.5"/>
+        </svg>
+      </section>
 
-  </svg>
+      <p id="label-container" role="status">
+        Hold your capsule upright inside the outline.
+      </p>
 
-  <canvas id="output-canvas"></canvas>
-</section>
+    </section>
 
-    <!-- Prediction / result display -->
-   <section id="result-section">
-  <div id="label-container"></div>
+    <section id="result-section" hidden>
+      <article id="coffee-card">
 
-  <article id="coffee-card" hidden>
-    <h2 id="coffee-name"></h2>
-    <img id="coffee-image" width="220" height="220" alt="" />
-  </article>
-</section>
+        <h2 id="coffee-name"></h2>
+        <img id="coffee-image" alt="" />
 
-    <button id="start-btn">Start</button>
+        <div class="coffee-overview">
+          <div class="overview-item">
+            <h3>Intensity</h3>
+            <span id="coffee-intensity"></span>
+            <progress id="intensity-meter" max="13"
+                      value="0" aria-label="Intensity"></progress>
+          </div>
+
+          <div class="overview-item">
+            <h3>Cup size</h3>
+            <p id="coffee-cup"></p>
+          </div>
+        </div>
+
+        <p id="coffee-taste" class="taste-profile"></p>
+
+        <section class="detail-section">
+          <h3>Aromatic notes</h3>
+          <p id="coffee-notes"></p>
+        </section>
+
+        <section class="detail-section">
+          <h3>Taste characteristics</h3>
+          <div id="coffee-scores"></div>
+        </section>
+
+        <section class="detail-section">
+          <h3>With milk</h3>
+          <p id="coffee-milk"></p>
+        </section>
+
+        <section class="detail-section">
+          <h3>Origin</h3>
+          <p id="coffee-origin"></p>
+        </section>
+
+        <section class="detail-section">
+          <h3>Did you know?</h3>
+          <p id="coffee-extra"></p>
+        </section>
+
+        <p id="coffee-source" class="source"></p>
+
+      </article>
+    </section>
+
+    <div id="action-bar">
+      <button id="start-btn">Start scanning</button>
+    </div>
+
   </main>
 
   <footer>
     <p>Built for the Technology-Driven Design module, University of Antwerp.</p>
   </footer>
 
-  <!-- Teachable Machine library (remove if using Roboflow) -->
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+  <script src="script.js?v=3"></script>
 
- <script src="script.js?v=2"></script>
 </body>
 </html>
