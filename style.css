@@ -3,15 +3,21 @@
   --fg: #221e1b;
   --accent: #886C43;
   --muted: #886C43;
+  --border: #e5dac9;
+  --surface: #f4ede2;
 }
 
 * {
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Avenir Next", Avenir, system-ui, sans-serif;
   background: var(--bg);
   color: var(--fg);
   display: flex;
@@ -25,28 +31,38 @@ header {
 }
 
 header h1 {
-  margin: 0 0 0.25rem;
-  font-size: 1.75rem;
+  margin: 0 0 0.4rem;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 header p {
   color: var(--muted);
   margin: 0;
+  font-size: 0.95rem;
 }
 
 main {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+
+#scan-screen {
+  text-align: center;
 }
 
 #input-section {
   position: relative;
   width: 100%;
   max-width: 420px;
+  margin: 0 auto;
+  background: var(--surface);
+  border-radius: 16px;
+  overflow: hidden;
 }
 
 #webcam {
@@ -57,33 +73,179 @@ main {
   border-radius: 16px;
 }
 
-#output-canvas {
-  display: none;
+.camera-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
-#result-section {
-  min-height: 2rem;
-  font-size: 1.1rem;
+#label-container {
+  min-height: 2.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 1.25rem 0;
+}
+
+#coffee-card h2 {
   text-align: center;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+#coffee-image {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.coffee-overview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.overview-item {
+  background: var(--surface);
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.overview-item h3 {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 500;
+  margin: 0 0 0.6rem;
+}
+
+#coffee-intensity {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+#coffee-cup {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.taste-profile {
+  text-align: center;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin: 0 0 1.75rem;
+}
+
+.detail-section {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 0;
+}
+
+.detail-section h3 {
+  color: var(--accent);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.6rem;
+}
+
+.detail-section p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: 95px 1fr 32px;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0.85rem 0;
+  font-size: 0.85rem;
+}
+
+progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--border);
+}
+
+progress::-webkit-progress-bar {
+  background: var(--border);
+}
+
+progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 8px;
+}
+
+progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 8px;
+}
+
+#intensity-meter {
+  margin-top: 0.8rem;
+}
+
+.source {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+#action-bar {
+  margin-top: 1rem;
 }
 
 button {
   background: var(--accent);
   color: white;
   border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
+  width: 100%;
+  min-height: 50px;
+  padding: 0.9rem 1.5rem;
+  border-radius: 10px;
+  font-family: inherit;
   font-size: 1rem;
   cursor: pointer;
 }
 
-button:hover {
-  opacity: 0.9;
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+body.result-mode {
+  padding-bottom: 100px;
+}
+
+body.result-mode #action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 1rem max(1.25rem, calc((100% - 420px) / 2));
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
 }
 
 footer {
   text-align: center;
-  padding: 1rem;
+  padding: 1rem 1.5rem;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
 }
