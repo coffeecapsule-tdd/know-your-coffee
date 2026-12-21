@@ -107,7 +107,7 @@
         .datum(d3.geoGraticule10())
         .attr("fill", "none")
         .attr("stroke", "#886C43")
-        .attr("stroke-opacity", 0.13)
+        .attr("stroke-opacity", 0)
         .attr("stroke-width", 0.6);
 
       const markers = svg.append("g")
