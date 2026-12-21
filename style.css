@@ -296,3 +296,16 @@ body.result-mode .brand-logo {
 #coffee-image {
   width: 220px;
 }
+#coffee-card .overview-item {
+  background: color-mix(
+    in srgb, var(--coffee-color, var(--accent)) 13%, var(--bg)
+  );
+}
+
+#coffee-card progress::-webkit-progress-value {
+  background: var(--coffee-color, var(--accent));
+}
+
+#coffee-card progress::-moz-progress-bar {
+  background: var(--coffee-color, var(--accent));
+}
