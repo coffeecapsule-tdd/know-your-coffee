@@ -18,7 +18,7 @@ const coffees = {
     name: "Café Joyeux",
     intensity: 5,
     taste: "Balanced and harmonious, with a lingering finish.",
-    notes: "Toasted cereals, biscuit and nuts.",
+    notes: ["Toasted cereals", "Biscuit", "Nuts"],
     cup: "Espresso (40 ml) or Lungo (110 ml)",
     scores: [3, 2, 3, 3],
     milk: "Recommended as a cappuccino. Milk adds a creamy texture and brings out roasted and almond notes.",
@@ -31,7 +31,7 @@ const coffees = {
     name: "Master Origin Colombia",
     intensity: 6,
     taste: "Balanced and fruity, with refreshing acidity and subtle wine-like flavours.",
-    notes: "Sweet berries and wine-like notes.",
+    notes: ["Sweet berries", "Wine-like notes"],
     cup: "Espresso (40 ml) or Lungo (110 ml)",
     scores: [2, 5, 2, 3],
     milk: "Creates a creamy cappuccino with sweet biscuit notes.",
@@ -44,7 +44,7 @@ const coffees = {
     name: "Stockholm Fortissio Lungo",
     intensity: 8,
     taste: "Rich and full-bodied, combining sweetness with a lively bitterness.",
-    notes: "Malted cereals and roasted notes.",
+    notes: ["Malted cereals", "Roasted notes"],
     cup: "Lungo (110 ml)",
     scores: [3, 2, 4, 3],
     milk: "Best enjoyed black to appreciate its distinctive aromatic profile.",
@@ -57,7 +57,7 @@ const coffees = {
     name: "Tokyo Vivalto Lungo",
     intensity: 6,
     taste: "Delicate and complex, with floral aromas and subtle acidity.",
-    notes: "Jasmine, rose, roasted notes and a hint of red fruit.",
+    notes: ["Jasmine", "Rose", "Roasted notes", "A hint of red fruit"],
     cup: "Lungo (110 ml)",
     scores: [2, 1, 3, 3],
   milk: null,
@@ -71,7 +71,7 @@ const coffees = {
     intensity: 13,
     taste: "Exceptionally intense and creamy, with a thick body and a pleasantly bitter finish.",
     notes: "Cocoa and intense roasted notes.",
-    cup: "Ristretto (25 ml) or Espresso (40 ml)",
+    notes: ["Cocoa", "Intense roasted notes"],
     scores: [5, 1, 5, 5],
     milk: "Recommended as an Espresso Macchiato. Milk reveals bittersweet cocoa and rich caramel aromas.",
     origin: "Mainly Robusta beans from Uganda and India, blended with Arabica beans.",
@@ -83,7 +83,7 @@ const coffees = {
     name: "Ispirazione Ristretto Italiano",
     intensity: 10,
     taste: "Powerful and complex, balancing intense roasted flavours with subtle acidity.",
-    notes: "Cocoa, roasted and fruity notes.",
+    notes: ["Cocoa", "Roasted notes", "Fruity notes"],
     cup: "Ristretto (25 ml) or Espresso (40 ml)",
     scores: [4, 3, 4, 4],
     milk: "Milk rounds out the blend and adds a creamy texture while preserving its contrasting flavours.",
@@ -125,7 +125,8 @@ document.getElementById("coffee-card").style.setProperty(
 
   document.getElementById("coffee-cup").textContent = coffee.cup;
   document.getElementById("coffee-taste").textContent = coffee.taste;
-  document.getElementById("coffee-notes").textContent = coffee.notes;
+  document.getElementById("coffee-notes").innerHTML =
+  coffee.notes.map(note => `<li>${note}</li>`).join("");
   const milkText = document.getElementById("coffee-milk");
 milkText.textContent = coffee.milk || "";
 milkText.closest(".detail-section").hidden = !coffee.milk;
