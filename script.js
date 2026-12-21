@@ -60,7 +60,7 @@ const coffees = {
     notes: "Jasmine, rose, roasted notes and a hint of red fruit.",
     cup: "Lungo (110 ml)",
     scores: [2, 1, 3, 3],
-    milk: "No specific tasting notes provided by Nespresso Belgium.",
+  milk: null,
     origin: "Ethiopian Arabica and washed Mexican Arabica beans.",
     extra: "The Ethiopian beans are lightly roasted to preserve their floral character, while the Mexican beans are roasted longer to develop body and intensity.",
     source: "Nespresso Belgium"
@@ -113,7 +113,9 @@ function showCoffee(className) {
   document.getElementById("coffee-cup").textContent = coffee.cup;
   document.getElementById("coffee-taste").textContent = coffee.taste;
   document.getElementById("coffee-notes").textContent = coffee.notes;
-  document.getElementById("coffee-milk").textContent = coffee.milk;
+  const milkText = document.getElementById("coffee-milk");
+milkText.textContent = coffee.milk || "";
+milkText.closest(".detail-section").hidden = !coffee.milk;
   document.getElementById("coffee-origin").textContent = coffee.origin;
   document.getElementById("coffee-extra").textContent = coffee.extra;
 
