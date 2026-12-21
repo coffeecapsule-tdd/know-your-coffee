@@ -309,3 +309,6 @@ body.result-mode .brand-logo {
 #coffee-card progress::-moz-progress-bar {
   background: var(--coffee-color, var(--accent));
 }
+.origin-globe-svg circle {
+  fill: var(--coffee-color, var(--accent));
+}
