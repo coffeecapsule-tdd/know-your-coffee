@@ -267,6 +267,31 @@ body.result-mode header p {
 body.result-mode .brand-logo {
   width: 200px;
 }
+#origin-globe {
+  margin: 0.5rem 0 1.25rem;
+  text-align: center;
+}
+
+.origin-globe-svg {
+  display: block;
+  width: 100%;
+  max-width: 295px;
+  height: auto;
+  margin: 0 auto;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.origin-globe-svg:active {
+  cursor: grabbing;
+}
+
+.detail-section .globe-hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin: 0;
+}
 
 #coffee-image {
   width: 220px;
