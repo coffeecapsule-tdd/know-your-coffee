@@ -97,6 +97,19 @@ const coffees = {
 
 function showCoffee(className) {
   const coffee = coffees[className];
+  const coffeeColors = {
+  Stockholm: "#3E6F6C",
+  Colombia: "#D28C96",
+  Tokyo: "#7B8FC2",
+  Napoli: "#A42A29",
+  Ristretto: "#34393D",
+  Joyeux: "#CEAE51"
+};
+
+document.getElementById("coffee-card").style.setProperty(
+  "--coffee-color",
+  coffeeColors[className]
+);
 
   document.getElementById("coffee-name").textContent = coffee.name;
 
